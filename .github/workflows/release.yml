@@ -1,0 +1,45 @@
+name: Validate and publish Christmas Dice
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  validate-and-release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Test module and textures
+        run: node --test tests/module.test.mjs
+      - name: Check reproducible build
+        run: |
+          node tools/build.mjs
+          git diff --exit-code
+      - name: Verify installable archive
+        run: |
+          python3 - <<'PY'
+          import json, pathlib, zipfile
+          root = pathlib.Path('.')
+          m = json.loads((root / 'module.json').read_text())
+          p = root / 'dist' / f"{m['id']}-{m['version']}.zip"
+          with zipfile.ZipFile(p) as z:
+              assert z.testzip() is None
+              assert 'module.json' in z.namelist()
+              for name in z.namelist():
+                  assert z.read(name) == (root / name).read_bytes(), name
+          PY
+      - name: Publish versioned release if missing
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          VERSION=$(node -p "require('./module.json').version")
+          TAG="v${VERSION}"
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            echo "Release already exists; bump the version for new assets."
+          else
+            gh release create "$TAG" "dist/christmas-dice-${VERSION}.zip" module.json --target "$GITHUB_SHA" --title "Christmas Collection ${VERSION}" --notes "Six festive dice themes for Foundry VTT 14 and Dice So Nice! 6.4.6+. Live Foundry testing pending."
+          fi
