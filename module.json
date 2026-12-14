@@ -1,0 +1,49 @@
+{
+  "id": "christmas-dice",
+  "title": "Dice So Nice! – Christmas Collection",
+  "description": "Six festive 3D dice themes with original textures and surface relief for Dice So Nice!.",
+  "version": "1.0.0",
+  "compatibility": {
+    "minimum": "14",
+    "maximum": "14"
+  },
+  "authors": [
+    {
+      "name": "striker-sys",
+      "url": "https://github.com/striker-sys"
+    }
+  ],
+  "esmodules": [
+    "scripts/christmas.js"
+  ],
+  "languages": [
+    {
+      "lang": "en",
+      "name": "English",
+      "path": "lang/en.json"
+    },
+    {
+      "lang": "de",
+      "name": "Deutsch",
+      "path": "lang/de.json"
+    }
+  ],
+  "relationships": {
+    "requires": [
+      {
+        "id": "dice-so-nice",
+        "type": "module",
+        "compatibility": {
+          "minimum": "6.4.6"
+        },
+        "manifest": "https://gitlab.com/riccisi/foundryvtt-dice-so-nice/raw/master/module/module.json"
+      }
+    ]
+  },
+  "url": "https://github.com/striker-sys/Christmasdice-for-Dice-so-Nice",
+  "manifest": "https://raw.githubusercontent.com/striker-sys/Christmasdice-for-Dice-so-Nice/main/module.json",
+  "download": "https://raw.githubusercontent.com/striker-sys/Christmasdice-for-Dice-so-Nice/main/dist/christmas-dice-1.0.0.zip",
+  "readme": "https://github.com/striker-sys/Christmasdice-for-Dice-so-Nice#readme",
+  "bugs": "https://github.com/striker-sys/Christmasdice-for-Dice-so-Nice/issues",
+  "changelog": "https://github.com/striker-sys/Christmasdice-for-Dice-so-Nice/blob/main/CHANGELOG.md"
+}
